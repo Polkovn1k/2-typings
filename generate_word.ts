@@ -1,8 +1,8 @@
 'use strict';
 
-// var makeOrdinal = require('./makeOrdinal');
-// var isFinite = require('./isFinite');
-// var isSafeNumber = require('./isSafeNumber');
+var makeOrdinal = require('./makeOrdinal');
+var isFinite = require('./isFinite');
+var isSafeNumber = require('./isSafeNumber');
 
 enum Digits {
     TEN = 10,
@@ -30,7 +30,7 @@ const TENTHS_LESS_THAN_HUNDRED: string[] = [
  * @param {boolean} [asOrdinal] - Deprecated, use toWordsOrdinal() instead!
  * @returns {string}
  */
-function toWords(foreignNum: number | string, asOrdinal: boolean): string {
+function toWords(foreignNum: number | string, asOrdinal: boolean = false): string {
     let words: string;
     let num: number;
     if (typeof foreignNum === 'string') {
@@ -54,8 +54,8 @@ function toWords(foreignNum: number | string, asOrdinal: boolean): string {
 }
 
 function generateWords(num: number, addWords?: string[]): string {
-    let remainder: number;
-    let word: string;
+    let remainder: number = undefined;
+    let word: string = undefined;
     let words: string[] = addWords;
 
     // We’re done
