@@ -81,12 +81,12 @@ interface IUser {
     role: Roles,
 }
 
-async function  getUsers(): Promise<IUser> {
+async function  getUsers(): Promise<void> {
     try {
         const res = await fetch('https://dummyjson.com/users', {
             method: ReqMethods.GET
         });
-        return res.json();
+        console.log(res.json());
     } catch (err: unknown) {
         if (err instanceof Error) {
             console.log(err.message);
