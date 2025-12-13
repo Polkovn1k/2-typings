@@ -86,7 +86,7 @@ async function  getUsers(): Promise<void> {
         const res = await fetch('https://dummyjson.com/users', {
             method: ReqMethods.GET
         });
-        console.log(res.json());
+        console.log(await res.json());
     } catch (err: unknown) {
         if (err instanceof Error) {
             console.log(err.message);
